@@ -1,0 +1,36 @@
+name = "cf-agents-trip-concierge"
+main = "workers/src/index.ts"
+compatibility_date = "2024-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[durable_objects]
+bindings = [
+  { name = "SESSION_DO", class_name = "SessionDurableObject" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SessionDurableObject"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trip_concierge"
+database_id = "local-trip-concierge-db"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "local-cache"
+
+[observability]
+enabled = true
+
+[vars]
+MODEL_ID = "@cf/meta/llama-3.3-8b-instruct"
+
+[triggers]
+crons = ["0 14 * * *"]
+
+
